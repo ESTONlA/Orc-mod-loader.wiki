@@ -98,11 +98,11 @@ Launch the game with your mod enabled. Check the game output for the print line.
 extends Node
 
 func _ready() -> void:
-	if not Engine.has_meta("RTVModLib"):
+	if not Engine.has_meta("OrcmodLib"):
 		print("[MyFirstMod] OrcKit API is not available")
 		return
 
-	var modlib = Engine.get_meta("RTVModLib")
+	var modlib = Engine.get_meta("OrcmodLib")
 	print("[MyFirstMod] OrcKit version: ", modlib.version())
 ```
 
@@ -112,7 +112,7 @@ For hook registration, wait until `frameworks_ready`:
 extends Node
 
 func _ready() -> void:
-	var modlib = Engine.get_meta("RTVModLib")
+	var modlib = Engine.get_meta("OrcmodLib")
 	if modlib._is_ready:
 		_install(modlib)
 	else:
