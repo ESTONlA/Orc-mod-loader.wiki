@@ -201,6 +201,7 @@ func _make_replacement(old_texture: Texture2D) -> Texture2D:
 The `.vmz` path replacement is still the main thing that makes the mod work. This script is a runtime safety layer: it scans loaded nodes and replaces any `Sprite2D`, `TextureRect`, or `AnimatedSprite2D` frame that still points at the original texture.
 
 ## Step 4: Pack the `.vmz`
+or make a .zip with the mod files and rename the .zip to .vmz
 
 Put this file at:
 
