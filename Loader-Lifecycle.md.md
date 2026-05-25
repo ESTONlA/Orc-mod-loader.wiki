@@ -15,7 +15,7 @@ This page explains what OrcKit does during startup. Understanding the lifecycle 
 9. Enabled mods are mounted and processed.
 10. Hooks, overrides, and autoloads are prepared.
 11. OrcKit may restart the game for a second pass.
-12. The runtime API is registered as `Engine.get_meta("RTVModLib")`.
+12. The runtime API is registered as `Engine.get_meta("OrcmodLib")`.
 13. `frameworks_ready` is emitted.
 14. The current scene may be reloaded so mounted resources take effect.
 
@@ -65,13 +65,13 @@ If the hash has not changed, OrcKit can skip an unnecessary restart.
 OrcKit registers:
 
 ```gdscript
-Engine.set_meta("RTVModLib", self)
+Engine.set_meta("OrcmodLib", self)
 ```
 
 Mods access:
 
 ```gdscript
-var modlib = Engine.get_meta("RTVModLib")
+var modlib = Engine.get_meta("OrcmodLib")
 ```
 
 ## `frameworks_ready`
