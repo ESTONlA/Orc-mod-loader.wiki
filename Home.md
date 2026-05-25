@@ -17,7 +17,7 @@ This wiki is written for people making mods, debugging mods, or maintaining comp
 | Main metadata file | `mod.txt` |
 | Recommended release format | `.vmz` |
 | Also supported | `.zip`, `.pck`, Developer Mode folders |
-| Runtime API key | `Engine.get_meta("RTVModLib")` |
+| Runtime API key | `Engine.get_meta("OrcmodLib")` |
 | GitHub wiki sidebar file | `_Sidebar.md` |
 
 ## What OrcKit Does
@@ -81,7 +81,7 @@ Autoloads are mod scripts or scenes that OrcKit adds to the scene tree. They are
 
 ### Hooks
 
-Hooks let a mod run code before, after, or instead of a selected vanilla method. Hooks are opt-in: declare target scripts in `mod.txt`, then register callbacks through `Engine.get_meta("RTVModLib")`.
+Hooks let a mod run code before, after, or instead of a selected vanilla method. Hooks are opt-in: declare target scripts in `mod.txt`, then register callbacks through `Engine.get_meta("OrcmodLib")`.
 
 ### Script Overrides
 
@@ -133,3 +133,13 @@ func _ready() -> void:
 - Document anything that affects compatibility.
 - Test with a clean `mods` folder before publishing.
 - Avoid risky OS, process, runtime-code, and object-deserialization APIs.
+
+## Copying These Pages to GitHub Wiki
+
+This folder is intentionally ignored by Git so you can edit the wiki locally without changing the repository history. To publish, copy the Markdown pages into the GitHub wiki editor or wiki repository.
+
+GitHub wiki supports special files:
+
+- `_Sidebar.md` controls the sidebar.
+- `_Footer.md` controls the footer.
+- `Home.md` is the wiki front page.
