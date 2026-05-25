@@ -2,7 +2,7 @@
 
 ## Start Here
 
-- [Home](Home.md)
+- [Home](Home)
 - [Getting Started](Getting-Started.md)
 - [Glossary](Glossary.md)
 
