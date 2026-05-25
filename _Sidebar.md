@@ -2,7 +2,7 @@
 
 ## Start Here
 
-- [Home](Home)
+- [Home](Home.md)
 - [Getting Started](Getting-Started.md)
 - [Glossary](Glossary.md)
 
@@ -29,5 +29,5 @@
 - [FAQ](FAQ.md)
 
 ## Examples
-
 - [Example Mods](Example-Mods.md)
+- [Texture Replacement Tutorial](README.md)
