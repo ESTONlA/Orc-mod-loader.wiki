@@ -17,6 +17,10 @@ priority=0
 [autoload]
 ExampleMod="res://scripts/example_mod/main.gd"
 
+[dependencies]
+required="other_mod>=1.0.0"
+optional="soft_compat_mod"
+
 [hooks]
 res://scripts/player.gd="_ready,_process"
 res://scripts/menu.gd="_ready"
@@ -133,6 +137,76 @@ If multiple copies share the same id:
 3. If still tied, file name breaks the tie.
 
 This prevents users from accidentally loading multiple versions of the same mod.
+
+## `[dependencies]`
+
+```ini
+[dependencies]
+required="some_mod>=1.0.0"
+optional="other_mod"
+```
+
+Dependencies use mod ids from each dependency's `[mod] id`.
+
+### Required dependencies
+
+Required dependencies must be installed and compatible. If a required dependency is missing or its version does not match, OrcKit shows a warning in the Mods UI and skips loading the dependent mod.
+
+```ini
+[dependencies]
+required="content_core>=1.2.0"
+```
+
+Supported version operators:
+
+| Operator | Meaning |
+| --- | --- |
+| `>=` | installed version must be greater than or equal |
+| `<=` | installed version must be less than or equal |
+| `>` | installed version must be greater |
+| `<` | installed version must be less |
+| `==` or `=` | installed version must match |
+
+No operator means the dependency only needs to exist:
+
+```ini
+[dependencies]
+required="content_core"
+```
+
+### Optional dependencies
+
+Optional dependencies are for compatibility integrations. Missing optional dependencies show as a warning but do not block the mod from loading.
+
+```ini
+[dependencies]
+optional="extra_maps"
+```
+
+Use `has_mod()` at runtime before enabling optional compatibility code:
+
+```gdscript
+if modlib.has_mod("extra_maps", "1.1.0"):
+	print("Extra Maps support enabled")
+```
+
+### Multiple dependencies
+
+Use a comma-separated string:
+
+```ini
+[dependencies]
+required="content_core>=1.2.0, shared_assets"
+optional="extra_maps, balance_patch>=2.0.0"
+```
+
+Or use an array:
+
+```ini
+[dependencies]
+required=["content_core>=1.2.0", "shared_assets"]
+optional=["extra_maps", "balance_patch>=2.0.0"]
+```
 
 ## `[autoload]`
 
