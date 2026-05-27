@@ -182,6 +182,55 @@ if not result["ok"]:
 	push_warning("Some hooks failed to register")
 ```
 
+## Game-Specific Helper Hooks
+
+OrcKit also exposes stable helper functions for common **Sir, We Have an Orc Problem** events. These are easier to use than raw hook names.
+
+Call these from an autoload after `frameworks_ready`:
+
+```gdscript
+extends Node
+
+func _ready() -> void:
+	var modlib = Engine.get_meta("OrcmodLib")
+	if modlib._is_ready:
+		_install(modlib)
+	else:
+		modlib.frameworks_ready.connect(func(): _install(modlib))
+
+func _install(modlib) -> void:
+	modlib.on_battle_start(Callable(self, "_on_battle_start"))
+	modlib.on_enemy_killed(Callable(self, "_on_enemy_killed"))
+	modlib.on_tower_placed(Callable(self, "_on_tower_placed"))
+
+func _on_battle_start(battle: Node) -> void:
+	print("Battle started")
+
+func _on_enemy_killed(count: int, data: PackedByteArray, battle: Node) -> void:
+	print("Killed ", count, " enemy/enemies")
+
+func _on_tower_placed(tower: Node, battle: Node) -> void:
+	print("Tower placed: ", tower.name)
+```
+
+Available helpers:
+
+| Helper | Callback arguments |
+| --- | --- |
+| `modlib.on_battle_start(callable, priority := 100)` | `battle` |
+| `modlib.on_battle_end(callable, priority := 100)` | `health`, `total_enemies_spawned`, `total_enemies_killed`, `battle` |
+| `modlib.on_enemy_spawned(callable, priority := 100)` | `count`, `battle` |
+| `modlib.on_enemy_killed(callable, priority := 100)` | `count`, `data`, `battle` |
+| `modlib.on_tower_placed(callable, priority := 100)` | `tower`, `battle` |
+| `modlib.on_tower_removed(callable, priority := 100)` | `tower`, `battle` |
+| `modlib.on_level_loaded(callable, priority := 100)` | `selected_level`, `battle` |
+| `modlib.on_tech_tree_opened(callable, priority := 100)` | `menu` |
+| `modlib.on_upgrade_purchased(callable, priority := 100)` | `upgrade`, `new_level` |
+
+Your callback may accept fewer arguments than listed. OrcKit only passes as many arguments as your callback declares.
+
+These helper calls are statically scanned when they appear directly in your script, for example `modlib.on_enemy_killed(...)`. If you register them dynamically through strings, `call()`, or generated code, add the matching raw target in `[hooks]`.
+
 ## Unhooking
 
 ```gdscript
@@ -206,6 +255,8 @@ Register after `frameworks_ready`.
 ### Missing `[hooks]` declaration
 
 Direct `.hook()` calls are scanned and OrcKit tries to infer the target script, but explicit `[hooks]` declarations are more reliable.
+
+Direct game-specific helper calls such as `modlib.on_battle_start(...)` are also scanned. If a helper hook does not fire, add an explicit `[hooks]` entry while debugging.
 
 ### Wrong script stem
 
